@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #dae2f8, #d6a4a4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .chat-container {
+      background: #fff;
+      width: 90%;
+      max-width: 700px;
+      height: 85vh;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-header {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      text-align: center;
+      padding: 22px;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 25px 30px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background: #fafafa;
+    }
+
+    .message {
+      margin-bottom: 18px;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .message.user {
+      text-align: right;
+    }
+
+    .message.user span {
+      background: #667eea;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 20px 20px 0 20px;
+      display: inline-block;
+      max-width: 70%;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    }
+
+    .message.ai span {
+      background: #e9e9f4;
+      color: #222;
+      padding: 12px 18px;
+      border-radius: 20px 20px 20px 0;
+      display: inline-block;
+      max-width: 70%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    form {
+      display: flex;
+      padding: 18px 20px;
+      border-top: 1px solid #eee;
+      background: #fff;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 14px 16px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+      background: #f7f7f9;
+      transition: border 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #667eea;
+      background: #fff;
+    }
+
+    button {
+      margin-left: 12px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #5a6fe0, #6b3d9f);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(118, 75, 162, 0.4);
+    }
+
+    ::placeholder {
+      color: #999;
+    }
+
+    /* Scrollbar styling */
+    .chat-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-body::-webkit-scrollbar-thumb {
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🤖 AI Chatbot</div>
+    <div class="chat-body">
+      {% if response %}
+        <div class="message user"><span>{{ request.POST.question }}</span></div>
+        <div class="message ai"><span>{{ response }}</span></div>
+      {% else %}
+        <p style="color:#777;text-align:center;margin-top:40px;font-size:1.1rem;">
+          Start a conversation with your AI assistant 👇
+        </p>
+      {% endif %}
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="question" placeholder="Type your message here..." required>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</body>
+</html>
